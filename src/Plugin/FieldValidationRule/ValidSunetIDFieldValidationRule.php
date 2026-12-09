@@ -3,17 +3,18 @@
 namespace Drupal\stanford_samlauth\Plugin\FieldValidationRule;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\field_validation\Attribute\FieldValidationRule;
 use Drupal\field_validation\ConstraintFieldValidationRuleBase;
 
 /**
  * Provides functionality for ValidSunetIDValidation.
- *
- * @FieldValidationRule(
- *   id = "valid_sunetid_constraint_rule",
- *   label = @Translation("Valid SunetID"),
- *   description = @Translation("Validate string is valid sunet.")
- * )
  */
+#[FieldValidationRule(
+  id: 'valid_sunetid_constraint_rule',
+  label: new TranslatableMarkup('Valid SunetID'),
+  description: new TranslatableMarkup('Validate string is valid sunet.'),
+)]
 class ValidSunetIDFieldValidationRule extends ConstraintFieldValidationRuleBase {
 
   /**
