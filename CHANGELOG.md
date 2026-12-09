@@ -6,6 +6,13 @@ _Release Date: 2026-12-09_
 
 - Update unit test due to contrib updates
 
+2.2.1
+--------------------------------------------------------------------------------
+_Release Date: 2026-11-23_
+
+- Fix phpcs and PHPStan findings and fail CI on them
+- Replace github actions tests with shared test runner
+
 2.2.0
 --------------------------------------------------------------------------------
 _Release Date: 2026-09-24_
