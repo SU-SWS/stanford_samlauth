@@ -3,6 +3,7 @@
 namespace Drupal\Tests\stanford_samlauth\Unit\Plugin\FieldValidationRule;
 
 use Drupal\Core\DependencyInjection\ContainerBuilder;
+use Drupal\Core\Field\FieldTypePluginManagerInterface;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Logger\LoggerChannelInterface;
@@ -39,6 +40,7 @@ class ValidSunetIDFieldValidationRuleTest extends UnitTestCase {
     $container->set('logger.factory', $logger);
     $container->set('token', $this->createMock(Token::class));
     $container->set('string_translation', $this->getStringTranslationStub());
+    $container->set('plugin.manager.field.field_type', $this->createMock(FieldTypePluginManagerInterface::class));
     \Drupal::setContainer($container);
 
     $this->validationRule = ValidSunetIDFieldValidationRule::create($container, [], 'foo', []);
