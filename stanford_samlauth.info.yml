@@ -2,7 +2,7 @@ name: Stanford SAML Authentication
 type: module
 description: Adds enhancements to SAML Authentication module.
 package: Stanford
-core_version_requirement: ^11.1 || ^12
+core_version_requirement: ^11.5 || ^12
 version: 2.2.2
 dependencies:
   - drupal:path_alias
