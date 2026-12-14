@@ -7,11 +7,13 @@ use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Password\PasswordGeneratorInterface;
 use Drupal\externalauth\AuthmapInterface;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Drupal\user\RoleInterface;
+use Drupal\user\UserInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -27,14 +29,15 @@ class SamlAuthCreateUserForm extends FormBase {
       $container->get('externalauth.authmap'),
       $container->get('email.validator'),
       $container->get('password_generator'),
-      $container->get('entity_type.manager')
+      $container->get('entity_type.manager'),
+      $container->get('plugin.manager.mail')
     );
   }
 
   /**
    * {@inheritdoc}
    */
-  final public function __construct(protected AuthmapInterface $authmap, protected EmailValidatorInterface $emailValidator, protected PasswordGeneratorInterface $passwordGenerator, protected EntityTypeManagerInterface $entityTypeManager) {}
+  final public function __construct(protected AuthmapInterface $authmap, protected EmailValidatorInterface $emailValidator, protected PasswordGeneratorInterface $passwordGenerator, protected EntityTypeManagerInterface $entityTypeManager, protected MailManagerInterface $mailManager) {}
 
   /**
    * {@inheritdoc}
@@ -194,9 +197,27 @@ class SamlAuthCreateUserForm extends FormBase {
 
     // Was the "notify" checkbox checked?
     if ($form_state->getValue('notify') && $success) {
-      _user_mail_notify('register_admin_created', $new_user);
+      $this->sendAccountCreatedEmail($new_user);
       $this->messenger()->addStatus($this->t('Email sent to user'));
     }
+  }
+
+  /**
+   * Send the user module's "account created by an administrator" email.
+   *
+   * Does what _user_mail_notify() did before Drupal 11.5 deprecated it, using
+   * only the public mail manager API.
+   *
+   * @param \Drupal\user\UserInterface $account
+   *   The new user account.
+   */
+  protected function sendAccountCreatedEmail(UserInterface $account): void {
+    if (!$this->config('user.settings')->get('notify.register_admin_created') || !$account->getEmail()) {
+      return;
+    }
+    $site_config = $this->config('system.site');
+    $reply_to = $site_config->get('mail_notification') ?: $site_config->get('mail') ?: NULL;
+    $this->mailManager->mail('user', 'register_admin_created', $account->getEmail(), $account->getPreferredLangcode(), ['account' => $account], $reply_to);
   }
 
 }

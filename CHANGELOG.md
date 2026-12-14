@@ -1,5 +1,11 @@
 # Stanford SamlAuth
 
+2.2.3
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Send the account created email through the mail manager instead of _user_mail_notify(), deprecated in Drupal 11.5
+- Label pull requests major, minor or patch from the info.yml version change (#51)
+
 2.2.2
 --------------------------------------------------------------------------------
 _Release Date: 2026-12-09_
