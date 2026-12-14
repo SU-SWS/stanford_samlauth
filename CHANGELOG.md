@@ -1,5 +1,11 @@
 # Stanford SamlAuth
 
+2.3.0
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Send the account created email with the NotificationHandler service and require Drupal 11.5
+- Label pull requests major, minor or patch from the info.yml version change (#51)
+
 2.2.2
 --------------------------------------------------------------------------------
 _Release Date: 2026-12-09_
